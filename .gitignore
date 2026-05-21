@@ -1,0 +1,48 @@
+# Arquivos auxiliares gerados pelo LaTeX durante a compilacao
+*.aux
+*.log
+*.toc
+*.lof
+*.lot
+*.out
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.mw
+
+# Arquivos gerados pelo BibTeX / Biber (Referencias)
+*.bbl
+*.blg
+*.bcf
+*.run.xml
+
+# Arquivos gerados pelo Glossaries / Acronyms / MakeIndex (Siglas e Indices)
+*.acn
+*.acn[0-9]*
+*.acr
+*.acr[0-9]*
+*.alg
+*.alg[0-9]*
+*.glo
+*.gls
+*.glg
+*.idx
+*.ind
+*.ilg
+*.ist
+*.nlo
+*.nls
+*.nlg
+*.xdy
+
+# Metadados do PDF/A
+pdfa.xmpi
+
+# Arquivos de backup e temporarios do sistema
+*.bak
+*~
+.DS_Store
+Thumbs.db
+
+# PDF final compilado (Recomendado ignorar para evitar commits gigantes de arquivos binarios)
+*.pdf
