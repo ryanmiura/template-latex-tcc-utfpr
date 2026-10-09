@@ -1,109 +1,183 @@
-# Modelo Latex para desenvolvimento de TCCs do DACOM (UTFPR-CP)
+# Template LaTeX de TCC da UTFPR
 
-Este modelo LaTeX permite a produção de trabalhos acadêmicos (teses, dissertações, trabalhos de conclusão, etc.) da Universidade Tecnológica Federal do Paraná (UTFPR).
+Modelo inicial para trabalhos acadêmicos da Universidade Tecnológica Federal do Paraná (UTFPR), baseado no abnTeX2 e adaptado para edição local. O repositório contém exemplos de capítulos, figuras, tabelas e referências que devem ser substituídos pelo conteúdo do estudante.
 
----
+## Início rápido
 
-## Origem do Projeto e Uso no VS Code
+1. Instale uma distribuição LaTeX completa conforme os [pré-requisitos](#pré-requisitos).
+2. Abra uma cópia deste repositório e personalize `variaveis.tex`.
+3. Escolha os elementos e capítulos que serão incluídos em `main.tex`.
+4. Compile pelo terminal ou pelo VS Code.
+5. Revise o PDF antes de entregar o trabalho.
 
-O projeto original deste template foi disponibilizado pelos professores responsáveis pela disciplina de Trabalho de Conclusão de Curso (TCC) na plataforma Overleaf. No entanto, este repositório foi adaptado para ser utilizado localmente no Visual Studio Code (VS Code), oferecendo uma experiência de edição e compilação mais ágil e integrada.
+Em Linux, macOS ou Windows com Bash e as ferramentas LaTeX no `PATH`:
 
-### Modificações Realizadas para Uso no VS Code
+```bash
+bash scripts/compilar.sh
+```
 
-Para possibilitar o funcionamento completo e correto do template no ambiente local do VS Code, as seguintes modificações foram implementadas:
-1. **Configuração de Receita de Compilação (.vscode/settings.json):** Adicionado arquivo de configurações para que a extensão **LaTeX Workshop** execute automaticamente o fluxo completo de compilação:
-   `pdflatex -> bibtex -> makeglossaries -> pdflatex -> pdflatex`
-   Isso garante que referências bibliográficas (BibTeX) e o glossário/lista de siglas (`makeglossaries`) sejam processados corretamente na ordem exigida.
-2. **Correção de Compatibilidade no Arquivo de Classe (utfpr.cls):** Corrigido um bug na formatação das seções (`\l@section`) que envolvia a macro `\xmakefirstuc`. Essa macro causava falha crítica e travamento da compilação em versões modernas do TeX Live (2023, 2024 e mais recentes), limitando o template original apenas à versão legacy de 2021 do Overleaf. Com essa alteração, o template agora compila perfeitamente em qualquer máquina com TeX Live atualizado.
+O resultado fica em **`build/main.pdf`**, e os logs e arquivos auxiliares da compilação ficam em `build/`. A conversão automática de imagens EPS também pode criar PDFs junto às imagens de origem. O script pode ser chamado de outro diretório pelo seu caminho completo. Ele verifica as ferramentas necessárias, interrompe a execução em caso de erro e confere se as referências foram resolvidas.
 
----
+Para a primeira compilação, use o template como está. Depois, personalize o conteúdo gradualmente: isso ajuda a distinguir problemas do ambiente de erros introduzidos na edição.
 
-## Como Configurar e Compilar em uma Máquina Limpa
+## Pré-requisitos
 
-Se você clonar este repositório em uma máquina limpa, siga as instruções abaixo para o seu sistema operacional para configurar o ambiente do LaTeX e a extensão **LaTeX Workshop** no VS Code.
+O compilador deste template é **pdfLaTeX**. A compilação também usa **BibTeX**, **makeglossaries**, **makeindex** e **Perl**. VS Code e LaTeX Workshop são opcionais; o terminal é suficiente.
 
-### Pré-requisitos Gerais
-1. **Editor:** [Visual Studio Code (VS Code)](https://code.visualstudio.com/).
-2. **Extensão:** Instale a extensão **LaTeX Workshop** no VS Code (desenvolvida por James Yu).
-3. **Perl:** O gerador de glossários e siglas (`makeglossaries`) é um script em Perl, portanto, um interpretador Perl é necessário no seu sistema.
+Uma distribuição completa evita a instalação manual de muitos pacotes. O modelo utiliza, entre outros, `abntex2`, `memoir`, `pdfx`, `glossaries`, `translator`, `nomencl`, TikZ e fontes adicionais. Essa lista é ilustrativa, não uma lista mínima completa de dependências.
 
----
+### Linux (Ubuntu / Debian)
 
-### Guia de Configuração por Sistema Operacional
+```bash
+sudo apt update
+sudo apt install texlive-full perl ghostscript
+```
 
-#### 1. Windows
-*   **Distribuição LaTeX:** Instale o **TeX Live** completo.
-    *   **Como Instalar (Recomendado):** Baixe o instalador oficial (Netinstaller) em [tug.org/texlive](https://tug.org/texlive/acquire-netinstall.html) e selecione o esquema completo (`scheme-full`).
-    *   **Como Instalar (via Terminal/Winget):** No Prompt de Comando ou PowerShell, execute:
-        ```powershell
-        winget install --id IslandofTeX.TeXLive
-        ```
-    *   **Nota sobre o Perl:** O TeX Live para Windows já vem com uma instalação interna do Perl dedicada para rodar o `makeglossaries`. Portanto, você não precisa instalar o Perl separadamente no Windows se utilizar o TeX Live padrão.
-    *   **PATH:** Certifique-se de marcar a opção "Add to PATH" durante a instalação para que o VS Code consiga localizar os comandos `pdflatex`, `bibtex` e `makeglossaries`.
+`texlive-full` ocupa bastante espaço. Instalações menores são possíveis, mas exigem resolver os pacotes e fontes ausentes apontados pelo compilador. O Ghostscript é usado na conversão de imagens EPS presentes nos exemplos.
 
-#### 2. Linux (Ubuntu / Debian / Mint)
-*   **Instalação dos Pacotes:** Instale a versão completa do TeX Live e o Perl através do gerenciador de pacotes da sua distribuição. No terminal, execute:
-    ```bash
-    sudo apt update
-    sudo apt install texlive-full perl
-    ```
-    *   *Nota:* A versão `texlive-full` é altamente recomendada porque já inclui todas as dependências do template, como os pacotes `abntex2`, `memoir`, `pdfx`, fontes adicionais e os compiladores necessários.
+### Windows
 
-#### 3. macOS
-*   **Distribuição LaTeX:** Instale o **MacTeX** (que é a distribuição completa do TeX Live para macOS e já inclui o interpretador Perl).
-    *   **Como Instalar (via Homebrew):** Se você usa o Homebrew, execute no terminal:
-        ```bash
-        brew install --cask mactex
-        ```
-    *   **Como Instalar (Manual):** Baixe o pacote `.pkg` diretamente do site oficial [tug.org/mactex](https://tug.org/mactex/) e execute o instalador.
+Instale o [TeX Live](https://tug.org/texlive/acquire-netinstall.html) e selecione o esquema completo (`scheme-full`). Garanta que seus executáveis estejam no `PATH`. A distribuição para Windows inclui Perl para suas ferramentas.
 
----
+O script requer Bash (por exemplo, Git Bash). Se preferir PowerShell ou Prompt de Comando, use os [comandos manuais](#compilação-manual-pelo-terminal) ou o VS Code. No WSL, instale o LaTeX dentro do ambiente Linux.
 
-### Como Usar no VS Code
+### macOS
 
-O projeto já vem pré-configurado na pasta `.vscode/settings.json`. Esta pasta deve ser mantida no versionamento pois ela define a ordem de compilação necessária para este template gerar o PDF corretamente (gerando sumário, referências e glossários).
+Instale o [MacTeX](https://tug.org/mactex/), distribuição completa do TeX Live para macOS. Se utilizar Homebrew:
 
-1. Abra a pasta do projeto clonado no VS Code.
-2. Abra o arquivo principal do projeto: [main.tex]
-3. Para compilar, faça uma das opções:
-   *   Pressione o atalho: `Ctrl + Alt + B` (ou `Cmd + Option + B` no macOS).
-   *   Clique no botão com a seta de play no canto superior direito.
-   *   Abra a aba da extensão **LaTeX Workshop** na barra lateral esquerda (ícone do TeX), expanda a seção **Commands** e clique em **Build LaTeX project**.
-4. A receita configurada no projeto executará a seguinte sequência de ferramentas:
-   ```
-   pdflatex -> bibtex -> makeglossaries -> pdflatex -> pdflatex
-   ```
-5. Para abrir o PDF gerado no próprio VS Code, clique no ícone do visualizador no canto superior direito (View LaTeX PDF) ou use o atalho `Ctrl + Alt + V` (ou `Cmd + Option + V` no macOS).
+```bash
+brew install --cask mactex
+```
 
----
+### Verificação do ambiente
 
-### Resolução de Problemas
+Antes de compilar, confirme que os comandos estão disponíveis:
 
-*   **Erro na compilação do Glossário/Siglas:** Se a compilação travar ou falhar acusando a falta do `makeglossaries`, certifique-se de que o Perl está instalado no sistema e acessível via terminal digitando `perl --version`.
-*   **Erro de pacotes não encontrados (ex: abntex2, memoir, pdfx):** Certifique-se de que instalou a distribuição completa (`texlive-full` no Linux, instalação completa no Windows/macOS). Instalações básicas (como o BasicTeX ou TeX Live em esquemas reduzidos) não vêm com esses pacotes e exigirão que você os instale manualmente.
-*   **Reinicie o editor após a instalação:** Caso tenha acabado de instalar o TeX Live, feche e abra o VS Code novamente para que ele carregue as novas variáveis de ambiente e o `PATH` corretos.
+```text
+pdflatex --version
+bibtex --version
+makeglossaries --version
+makeindex --help
+perl --version
+```
 
----
+O `makeindex --help` pode imprimir informações de uso e terminar com código diferente de zero; aqui ele serve apenas para verificar que o executável existe. O script verifica a presença das ferramentas automaticamente.
 
-Este modelo é compatível com as normas ABNT vigentes:
+Se instalou a distribuição com o editor aberto, reinicie o editor e o terminal para atualizar o `PATH`.
 
--   **ABNT NBR 6022:2018**: Informação e documentação - Artigo em publicação periódica científica - Apresentação
--   **ABNT NBR 6023:2002**: Informação e documentação - Referência - Elaboração`**`
--   **ABNT NBR 6024:2012**: Informação e documentação - Numeração progressiva das seções de um documento - Apresentação
--   **ABNT NBR 6027:2012**: Informação e documentação - Sumário - Apresentação
--   **ABNT NBR 6028:2003**: Informação e documentação - Resumo - Apresentação
--   **ABNT NBR 6029:2006**: Informação e documentação - Livros e folhetos - Apresentação
--   **ABNT NBR 6034:2004**: Informação e documentação - Índice - Apresentação
--   **ABNT NBR 10520:2002**: Informação e documentação - Citações
--   **ABNT NBR 10719:2015**: Informação e documentação - Relatório técnico e/ou científico - Apresentação
--   **ABNT NBR 14724:2011**: Informação e documentação - Trabalhos acadêmicos - Apresentação
--   **ABNT NBR 15287:2011**: Informação e documentação - Projeto de pesquisa - Apresentação
-  
-  
-### Dicas para iniciar o desenvolvimento do trabalho
-  
--  Para iniciantes em LaTeX o github do abntex2 possui um excelente tutorial com diversos links: [Por Onde Começar?](https://github.com/abntex/abntex2/wiki/PorOndeComecar).
-- Ainda no github do abntex2 existe uma lista com diversas ferramentas que podem ser utilizadas para desenvolver o seu trabalho: [Ferramentas](https://github.com/abntex/abntex2/wiki/Ferramentas).
+## Estrutura e personalização
+
+| Arquivo ou pasta | O que editar |
+| --- | --- |
+| `main.tex` | Ordem dos capítulos, elementos pré-textuais, listas, apêndices e anexos. |
+| `variaveis.tex` | Autor, título, curso, campus, cidade, orientador, banca, datas e palavras-chave. |
+| `capitulos/` | Conteúdo do trabalho e exemplos de recursos LaTeX. |
+| `PreTexto/` | Resumo, abstract, dedicatória, agradecimentos e listas. |
+| `PosTexto/` | Apêndices, anexos e entradas do glossário. |
+| `main.bib` | Referências bibliográficas usadas nas citações. |
+| `figuras/` | Imagens e ilustrações. |
+| `configuracoes.tex` | Pacotes e ajustes adicionais de formatação. |
+| `utfpr.cls` | Classe do modelo; normalmente não precisa ser alterada para escrever o trabalho. |
+| `.vscode/settings.json` | Receita de compilação e visualizador do LaTeX Workshop. |
+| `scripts/compilar.sh` | Compilação pelo terminal, com saída em `build/`. |
+| `AGENTS.md` | Orientações para agentes de IA que trabalhem neste repositório. |
+
+### Pontos que precisam de atenção
+
+- **Capa, folha de rosto e folha de aprovação já estão habilitadas**, pelos comandos `\coverpageone`, `\coverpagetwo` e `\approvalpage` em `main.tex`. Os comandos alternativos `\incluir...` estão comentados; não habilite os dois conjuntos ao mesmo tempo, para evitar páginas duplicadas. Para aprovação, escolha a forma exigida pelo seu curso.
+- `variaveis.tex` contém campos de exemplo e referências a **Campo Mourão e Cornélio Procópio**. Revise campus, cidade e versões em inglês, mesmo nos campos comentados como dados que não precisam de alteração.
+- Escolha os dados de **TCC 1 ou TCC 2** conforme a etapa do trabalho.
+- Substitua os campos destacados em vermelho e as instruções do modelo. Revise também as notas de título e de aprovação.
+- Apêndices e anexos de exemplo estão incluídos em `main.tex`; comente os `\include` que não fizerem parte do seu trabalho.
+- As listas de siglas e símbolos usam a opção `file` no estado inicial. Revise `PreTexto/lista-acronimos.tex` e `PreTexto/lista-simbolos.tex`; o processamento automático de glossários não substitui essas listas manuais.
+
+## Compilação pelo script
+
+Execute:
+
+```bash
+bash scripts/compilar.sh
+```
+
+A sequência é:
+
+```text
+pdflatex → bibtex → makeglossaries → pdflatex → pdflatex
+```
+
+Passagens adicionais de pdfLaTeX são feitas, com limite, se o log indicar que sumário ou referências ainda precisam de atualização. O script mantém um log para cada etapa em `build/` e mostra o final do log se houver falha.
+
+**Um PDF existente pode ser de uma tentativa anterior ou de uma compilação incompleta.** Só considere a execução concluída quando o script terminar com sucesso. Mesmo assim, confira a aparência das páginas e os avisos em `build/main.log`.
+
+## Compilação manual pelo terminal
+
+Execute os comandos abaixo **na raiz do repositório**, um por vez, e só prossiga se a etapa anterior terminar sem erro:
+
+```bash
+pdflatex -interaction=nonstopmode -halt-on-error -file-line-error main.tex
+bibtex main
+makeglossaries main
+pdflatex -interaction=nonstopmode -halt-on-error -file-line-error main.tex
+pdflatex -interaction=nonstopmode -halt-on-error -file-line-error main.tex
+```
+
+Neste caso, o resultado é **`main.pdf` na raiz**, acompanhado dos arquivos auxiliares. Se o log ainda pedir uma nova passagem, execute pdfLaTeX novamente.
+
+Não compile os capítulos separadamente: `main.tex` é o ponto de entrada e depende dos demais arquivos do projeto, incluindo `utfpr.cls`. Mantenha a estrutura de pastas ao copiar o template.
+
+## Uso no VS Code
+
+1. Instale o [VS Code](https://code.visualstudio.com/) e a extensão **LaTeX Workshop**, de James Yu.
+2. Abra a pasta inteira do projeto, preservando `.vscode/settings.json`.
+3. Abra [main.tex](main.tex).
+4. Execute **LaTeX Workshop: Build LaTeX project** pela paleta de comandos ou use `Ctrl + Alt + B` (`Cmd + Option + B` no macOS).
+5. Abra o PDF com **LaTeX Workshop: View LaTeX PDF** ou `Ctrl + Alt + V` (`Cmd + Option + V` no macOS).
+
+A receita configurada executa pdfLaTeX, BibTeX, makeglossaries e duas novas passagens de pdfLaTeX. Ela gera `main.pdf` na raiz; o script usa `build/main.pdf`. Ao alternar entre os dois métodos, confira qual PDF está aberto.
+
+## Resolução de problemas
+
+| Sintoma | Como investigar e corrigir |
+| --- | --- |
+| `command not found` ou ferramenta ausente | Instale a distribuição e confira o `PATH`. Instalar a extensão do editor não instala LaTeX. |
+| `File ...sty not found` ou `...cls not found` | Falta um pacote LaTeX ou um arquivo do projeto. Para `utfpr.cls`, confira a cópia do repositório e o diretório de execução. |
+| `Font ... not loadable` ou arquivo `.tfm` ausente | Falta uma fonte ou sua configuração. Resolva a dependência antes de mudar a fonte do template. |
+| `Undefined control sequence` | Veja a primeira ocorrência e o arquivo/linha no log. Pode ser um comando incorreto ou uma dependência; não substitua comandos sem investigar. |
+| Erro em `makeglossaries` | Confira Perl, makeindex e a primeira passagem de pdfLaTeX. `makeglossaries` depende dos auxiliares gerados antes. |
+| Glossário vazio | O aviso pode ser esperado quando não há entradas usadas. Confira quais listas estão habilitadas em `main.tex`. |
+| Citações `?` ou referências indefinidas | Confira as chaves em `main.bib`, o log do BibTeX e as passagens finais de pdfLaTeX. |
+| Erro ao carregar uma imagem EPS | Confira o arquivo e as ferramentas de conversão (`epstopdf` e Ghostscript). Prefira PDF, PNG ou JPEG para novas imagens compatíveis com pdfLaTeX. |
+| `Overfull` ou `Underfull` | São avisos de layout. Revise as páginas correspondentes para detectar texto fora da margem ou espaçamento ruim. |
+| PDF antigo após falha | Confira o código de saída e os logs; a existência do arquivo sozinha não comprova sucesso. |
+
+Em uma instalação TeX Live gerida pelo instalador oficial, `tlmgr` permite pesquisar e instalar pacotes. Em instalações geridas por `apt` ou outro gerenciador do sistema, use o gerenciador correspondente. Evite misturar as duas formas de instalação.
+
+Sem acesso administrativo, é possível instalar TeX Live em um diretório do usuário ou temporário e adicionar seus executáveis ao `PATH`. Isso não é necessário se uma distribuição adequada já estiver disponível.
+
+## Conferência antes da entrega
+
+- Revise autor, título, curso, campus, cidade, orientador, banca e datas.
+- Remova textos de exemplo, instruções em vermelho e elementos não utilizados.
+- Confira sumário, listas, paginação, figuras, tabelas, citações e referências.
+- Verifique se o log ainda indica erros ou referências indefinidas.
+- Compare a apresentação com as exigências atuais do seu curso e da biblioteca.
+
+O projeto configura `pdfx` para **PDF/A-3b**. Gerar o PDF não comprova conformidade PDF/A; se essa conformidade for exigida, valide o arquivo com uma ferramenta apropriada.
+
+## Origem, compatibilidade e normas
+
+O template original foi disponibilizado por professores na plataforma Overleaf. Esta adaptação inclui uma receita para o LaTeX Workshop e um ajuste no processamento de seções em `utfpr.cls`, relacionado à macro `\xmakefirstuc`.
+
+A receita do script foi verificada em Linux com TeX Live 2026: o template inicial gerou um PDF de 38 páginas, sem referências indefinidas. Os exemplos ainda produzem avisos de layout, que devem ser revisados ao personalizar o trabalho. Windows e macOS não foram verificados nessa execução.
+
+A compatibilidade depende da distribuição, das versões dos pacotes e do conteúdo incluído. Não há garantia de compilação em qualquer versão do TeX Live; ao relatar um problema, informe o sistema operacional, a versão do pdfLaTeX e o primeiro erro do log.
+
+O modelo busca apoiar a apresentação de trabalhos segundo as orientações da UTFPR e da ABNT. As edições de normas citadas nos exemplos e no histórico não representam uma verificação de vigência. Consulte as orientações atuais da biblioteca e do curso antes da entrega.
+
+Para aprender LaTeX e abnTeX2:
+
+- [Por onde começar](https://github.com/abntex/abntex2/wiki/PorOndeComecar).
+- [Ferramentas para abnTeX2](https://github.com/abntex/abntex2/wiki/Ferramentas).
 
 ## Referências
 Foi desenvolvido baseado no modelo de trabalhos acadêmicos do abnTeX2, disponível em <http://www.abntex.net.br/>, que atende aos requisitos das normas da Associação Brasileira de Normas Técnicas (ABNT) para produção de documentos técnicos e científicos brasileiros, bem como em diversos trechos de códigos desenvolvidos por usuários do TeX-LaTeX Stack Exchange, disponível em <http://tex.stackexchange.com/>.
@@ -150,16 +224,8 @@ Registro:
 
 ---
 
-## Atenção - Leia isso antes de usar esse template
+## Responsabilidade pelo uso
 
-%% Compatibilidade: Este template foi atualizado e agora é perfeitamente compatível com as versões modernas do TeX Live (2023, 2024, 2025+), além de continuar funcionando em versões mais antigas. Se você estiver usando o Overleaf, pode utilizar a versão mais recente do TeX Live sem problemas!
+O template foi desenvolvido por professores e colaboradores, com manutenção sob demanda, para facilitar a elaboração de trabalhos acadêmicos. Seus mantenedores não representam a biblioteca nem a ABNT e não garantem atendimento a todas as exigências ou interpretações das normas.
 
-%% Esse template foi desenvolvido por professores, com a intenção de ajudar os alunos com as entregas na biblioteca. Não há uma equipe especializada e dedicada mantendo tal template, mas sim professores trabalhando além das suas funções básicas, que são: ensino, pesquisa e extensão.
-%
-%% Também os mantenedores deste template não são especializados em LaTeX, muito menos em normas da ABNT. Todos que contribuíram com o template fizeram isso visando deixá-lo o mais próximo possível das normas da ABNT e das regras, anseios e expectativas da biblioteca da UTFPR. É muito importante entender que os desenvolvedores do template não têm relação direta com a biblioteca ou com a ABNT. Ou seja, não são os desenvolvedores do template que ditam as regras e normas dos textos que devem ser entregues à biblioteca.
-
-%% É válido informar também, que como não há uma equipe dedicada e especializada, o tempo para colaborar com o template é curto. Desta forma, pode ser que não sejam empregadas as melhores técnicas, métodos e ferramentas para o desenvolvimento do template. Também pode acontecer do template não atender completamente todos os anseios e exigências da ABNT e da biblioteca, pois por exemplo, muitas regras de redação possuem questões interpretativas. Assim, o template sempre estará em contínua evolução e seria extremamente interessante que as pessoas (alunos, professores, técnicos e entusiastas) colaborarem com a evolução do template. Toda ajuda será bem vinda! Isso pode ser feito enviando e-mail para os desenvolvedores, desta forma, assim que possível esses vão tentar melhorar o template.
-
-%% O template é apenas mais uma ferramenta para o desenvolvimento de trabalhos para a biblioteca. Todavia, podem existir outros templates LaTeX. Assim como há templates em outros formatos, que não o LaTeX. O mais importante é que qualquer pessoa, utilizando a princípio qualquer ferramenta, pode desenvolver textos que atendem os requisitos da biblioteca apenas estudando, interpretando e seguindo as regras da UTFPR e da ABNT, que estão disponíveis na página Web da instituição. O template é só um facilitador.
-
-%% Por fim, é necessário entender que infelizmente o ambiente LaTeX pode ser complexo e gerar resultados distintos dependendo do: sistema operacional, pacotes LaTeX utilizados, configurações alteradas, editor utilizado, a forma que está sendo redigida textos, figuras, etc. Assim não há como garantir que o resultado final será o esperado. Dito tudo isso, >>UTILIZE ESSE TEMPLATE POR SUA CONTA E RISCO<<. Os desenvolvedores e colaboradores deste template não se responsabilizam pelo resultado do uso deste template e se eximem de qualquer responsabilidade.
+O estudante deve conferir o resultado final e as regras aplicáveis ao seu trabalho. Os desenvolvedores e colaboradores não se responsabilizam pelo resultado do uso do modelo. Contribuições e correções são bem-vindas, preservando os créditos e as licenças dos arquivos originais.
