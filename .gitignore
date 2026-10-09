@@ -46,3 +46,6 @@ Thumbs.db
 
 # PDF final compilado (Recomendado ignorar para evitar commits gigantes de arquivos binarios)
 *.pdf
+
+# Saída do script de compilação
+/build/
